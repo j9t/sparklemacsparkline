@@ -78,22 +78,22 @@ Values are separated by commas or whitespace, so both `4,42,50` and a column of 
 
 | Option | Description |
 | --- | --- |
-| `--labels <list>` | Comma-separated labels, one per value |
+| `--labels <list>` | Comma-separated labels for the description, one per value |
 | `--title <text>` | Title (leads the description, names the default file) |
 | `--tight` | Scale to the data range instead of starting at zero |
 | `--no-axis` | Leave out the axis drawn where a series crosses zero |
 | `--decorative` | Hide the chart from assistive technology |
-| `--no-class` | Leave out class names |
+| `--no-classes` | Leave out class names |
 | `--width <number>` | Width (defaults to 4 per value, from 48 to 160) |
 | `--height <number>` | Height (defaults to 16) |
-| `--style <style>` | `inline` (default) or `external` |
+| `--style <style>` | `inline` (default) or `external` (class names only) |
 | `--foreground <css>` | Line color (defaults to `currentColor`) |
 | `--background <css>` | Background color (none by default) |
-| `--accent <css>` | Color of the end dot (defaults to the foreground color) |
+| `--accent <css>` | Color of the end dot (defaults to the foreground) |
 | `--output <path>` | File to write, overwriting it |
 | `--stdout` | Print the markup instead of writing a file |
-| `--version` | Show the version |
-| `--help` | Show usage information |
+| `--version`, `-v` | Show the version |
+| `--help`, `-h` | Show usage information |
 
 Without `--output` or `--stdout`, the sparkline is written to a file named after the title—“Posts per year” becomes posts-per-year.svg, and sparkline.svg stands in without a title. As that name is guessed rather than given, an existing file is never overwritten; the name gets a number instead. `--output` overwrites, so that regenerating into a fixed path stays idempotent.
 

@@ -10,12 +10,12 @@ Turns a comma- or whitespace-separated series of numbers into an SVG sparkline.
 A series starting with a negative value needs \`--\` before it, after all options.
 
 Options:
-  --labels <list>     Comma-separated labels, one per value, for the description
+  --labels <list>     Comma-separated labels for the description, one per value
   --title <text>      Title (leads the description, names the default file)
   --tight             Scale to the data range instead of starting at zero
   --no-axis           Leave out the axis drawn where a series crosses zero
   --decorative        Hide the chart from assistive technology
-  --no-class          Leave out class names
+  --no-classes        Leave out class names
   --width <number>    Width (defaults to 4 per value, from 48 to 160)
   --height <number>   Height (defaults to 16)
   --style <style>     “inline” (default) or “external” (class names only)
@@ -24,8 +24,8 @@ Options:
   --accent <css>      Color of the end dot (defaults to the foreground)
   --output <path>     File to write, overwriting it
   --stdout            Print the markup instead of writing a file
-  --version           Show the version
-  --help              Show this help
+  -v, --version       Show the version
+  -h, --help          Show this help
 
 Without \`--output\` or \`--stdout\`, the file is named after the title
 (“sparkline.svg” without one), and a number is added rather than overwriting.
@@ -38,16 +38,17 @@ const options = {
   decorative: { type: 'boolean', default: false },
   foreground: { type: 'string' },
   height: { type: 'string' },
-  help: { type: 'boolean', default: false },
+  help: { type: 'boolean', short: 'h', default: false },
   labels: { type: 'string' },
   'no-axis': { type: 'boolean', default: false },
-  'no-class': { type: 'boolean', default: false },
+  'no-class': { type: 'boolean', default: false }, // @@ Remove with the next major version (deprecated alias of `--no-classes`)
+  'no-classes': { type: 'boolean', default: false },
   output: { type: 'string' },
   stdout: { type: 'boolean', default: false },
   style: { type: 'string' },
   tight: { type: 'boolean', default: false },
   title: { type: 'string' },
-  version: { type: 'boolean', default: false },
+  version: { type: 'boolean', short: 'v', default: false },
   width: { type: 'string' }
 };
 
@@ -145,7 +146,7 @@ export async function runCli(args) {
       accent: flags.accent,
       axis: !flags['no-axis'],
       background: flags.background,
-      classes: !flags['no-class'],
+      classes: !flags['no-classes'] && !flags['no-class'],
       decorative: flags.decorative,
       foreground: flags.foreground,
       height: toNumber(flags.height),
