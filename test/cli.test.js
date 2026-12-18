@@ -19,20 +19,32 @@ function makeTempDir() {
 }
 
 describe('CLI', () => {
-  test('Shows help with `--help`', () => {
-    const { stdout, status } = run(['--help']);
-    assert.ok(stdout.includes('Usage:'));
-    assert.strictEqual(status, 0);
+  test('Shows help with `--help` and `-h`', () => {
+    for (const flag of ['--help', '-h']) {
+      const { stdout, status } = run([flag]);
+      assert.ok(stdout.includes('Usage:'));
+      assert.strictEqual(status, 0);
+    }
   });
 
-  test('Shows the version with `--version`', () => {
+  test('Shows the version with `--version` and `-v`', () => {
     const { version } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-    assert.strictEqual(run(['--version']).stdout.trim(), version);
+    for (const flag of ['--version', '-v']) {
+      const { stdout, status } = run([flag]);
+      assert.strictEqual(stdout.trim(), version);
+      assert.strictEqual(status, 0);
+    }
   });
 
   test('Prints the same markup as the API with `--stdout`', () => {
-    const { stdout, status } = run(['--stdout', '--no-class', '--decorative', '--title', 'Posts', '--width', '160', '--height', '20', '3,0,7']);
+    const { stdout, status } = run(['--stdout', '--no-classes', '--decorative', '--title', 'Posts', '--width', '160', '--height', '20', '3,0,7']);
     assert.strictEqual(stdout, sparkline([3, 0, 7], { classes: false, decorative: true, title: 'Posts', width: 160, height: 20 }) + '\n');
+    assert.strictEqual(status, 0);
+  });
+
+  test('Accepts `--no-class` as an alias of `--no-classes`', () => {
+    const { stdout, status } = run(['--stdout', '--no-class', '1,2']);
+    assert.strictEqual(stdout, sparkline([1, 2], { classes: false }) + '\n');
     assert.strictEqual(status, 0);
   });
 

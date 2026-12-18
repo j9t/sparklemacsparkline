@@ -4,6 +4,16 @@ All notable changes to Sparkle MacSparkline are documented in this file, which i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+* Added short forms for `--help` (`-h`) and `--version` (`-v`)
+
+### Deprecated
+
+* Renamed `--no-class` to `--no-classes`, matching the API’s `classes` option (`--no-class` is therefore deprecated, but keeps working until the next major version)
+
 ## [1.0.2] - 2026-11-20
 
 ### Fixed
